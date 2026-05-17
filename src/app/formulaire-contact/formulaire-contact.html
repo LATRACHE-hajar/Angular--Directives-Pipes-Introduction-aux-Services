@@ -1,0 +1,41 @@
+<div style="background: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #ddd;">
+  <h3 style="margin-top: 0;"> Ajouter un contact</h3>
+
+  <form (ngSubmit)="onSubmit()">
+    
+    <div style="margin-bottom: 10px;">
+      <label>Nom :</label><br>
+      <input type="text" name="nom" [(ngModel)]="nouveauContact.nom" required style="width: 100%; padding: 5px;">
+    </div>
+
+    <div style="margin-bottom: 10px;">
+      <label>Email :</label><br>
+      <input type="email" name="email" [(ngModel)]="nouveauContact.email" required style="width: 100%; padding: 5px;">
+    </div>
+
+    <div style="margin-bottom: 10px;">
+      <label>Rôle :</label><br>
+      <select name="role" [(ngModel)]="nouveauContact.role" style="width: 100%; padding: 5px;">
+        <option value="admin">Admin</option>
+        <option value="user">Utilisateur</option>
+        <option value="guest">Visiteur</option>
+      </select>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+      <label>Score initial (0-20) :</label><br>
+      <input type="number" name="score" [(ngModel)]="nouveauContact.score" min="0" max="20" style="width: 100%; padding: 5px;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <label>
+        <input type="checkbox" name="actif" [(ngModel)]="nouveauContact.actif">
+        Compte actif
+      </label>
+    </div>
+
+    <button type="submit" style="background: #4CAF50; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; width: 100%;">
+      Ajouter le contact
+    </button>
+  </form>
+</div>

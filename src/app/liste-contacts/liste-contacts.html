@@ -1,0 +1,66 @@
+<div>
+ <h2>Contacts ({{ contacts.length }})</h2>
+<app-stats-contacts></app-stats-contacts>
+ <button (click)="filtreActif = null">Tous ({{ contacts.length }})</button>
+ <button (click)="filtreActif = true">Actifs</button>
+ <button (click)="filtreActif = false">Inactifs</button>
+ <!-- @if : message si liste vide -->
+ @if (contactsFiltres.length === 0) {
+ <p>Aucun contact dans cette catégorie.</p>
+ }
+ <!-- @if / @else if / @else -->
+ @if (contacts.length > 10) {
+ <p>📈 Carnet bien rempli !</p>
+ } @else if (contacts.length > 0) {
+ <p>📈 {{ contacts.length }} contact(s) enregistré(s)</p>
+ } @else {
+ <p>📈 Le carnet est vide.</p>
+ }
+</div>
+<ul style="list-style-type: none; padding: 0;">
+  @for (c of contactsFiltres; track c.email; let i = $index) {
+    
+    <li appHighlight [isActive]="c.actif"
+        [ngClass]="{ 'contact-inactif': !c.actif }"
+        style="margin-bottom: 15px; padding: 10px;">
+        
+      <span style="display: inline-block; background: #eee; padding: 3px 8px; border-radius: 50%; font-weight: bold; margin-right: 10px;">
+        {{ c.nom | initiales:'-' }}
+      </span>
+
+      <b [appSurvol]="c.role === 'admin' ? '#FFE0E0' : '#E0F0FF'">
+        {{ i + 1 }}. {{ c.nom | uppercase }}
+      </b> 
+      
+      <em style="margin-left: 10px; color: gray;">
+        ({{ c.email | slice:0:20 }})
+      </em>
+
+      <div style="margin-top: 5px;">
+        <span>Score : <strong>{{ c.score | number:'1.1-1' }}/20</strong></span>
+        
+        <span style="margin-left: 15px; color: #1976D2;">
+          Réussite : {{ c.score / 20 | percent:'1.0-0' }}
+        </span>
+        
+        <span style="margin-left: 15px; font-weight: bold;">
+          Mention : {{ c.score | mention }}
+        </span>
+      </div>
+
+    </li>
+
+  } @empty {
+    <li>Aucun résultat pour ce filtre.</li>
+  }
+</ul>
+ <!-- Bonus : @for avec $even/$odd pour lignes alternées -->
+ <table>
+ @for (c of contacts; track c.email; let pair = $even) {
+ <tr [style.background]="pair ? '#F5F5F5' : '#FFFFFF'">
+ <td>{{ c.nom }}</td>
+ <td>{{ c.score }}/20</td>
+ </tr>
+ }
+ </table>
+
